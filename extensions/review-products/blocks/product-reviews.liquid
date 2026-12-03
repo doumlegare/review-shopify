@@ -1,0 +1,124 @@
+{% if product != blank %}
+  {% assign id = 'review-' | append: block.id %}
+  <review-reviews
+    class="review-reviews"
+    data-layout="{{ block.settings.layout | default: 'classic' | escape }}"
+    {% if block.settings.star_color != blank %}style="--review-star-color: {{ block.settings.star_color | color_to_hex }};"{% endif %}
+    data-filter-empty="{{ 'review.filter_empty' | t | escape }}"
+    data-product="{{ product.id }}"
+    data-path="{{ block.settings.proxy_path | escape }}"
+    data-language="{{ request.locale.iso_code | escape }}"
+    data-empty="{{ 'review.empty' | t | escape }}"
+    data-count-one="{{ 'review.count_one' | t | escape }}"
+    data-count-many="{{ 'review.count_many' | t | escape }}"
+    data-rating="{{ 'review.rating' | t | escape }}"
+    data-reply="{{ 'review.reply' | t | escape }}"
+    data-sent="{{ 'review.sent' | t | escape }}"
+    data-duplicate="{{ 'review.duplicate' | t | escape }}"
+    data-error="{{ 'review.error' | t | escape }}"
+    data-photo-label="{{ 'review.photo_label' | t | escape }}"
+    data-photo-error="{{ 'review.photo_error' | t | escape }}"
+    data-photo-script="{{ 'review-photos.js' | asset_url | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="review-reviews__heading">
+      {% if block.settings.heading != blank %}{{ block.settings.heading | escape }}{% else %}{{ 'review.heading' | t }}{% endif %}
+    </h2>
+
+    <div class="review-reviews__content">
+      <div class="review-reviews__overview">
+        {% if block.settings.show_summary %}
+          <p data-summary aria-live="polite"></p>
+        {% endif %}
+        {% if block.settings.layout == 'split' %}
+          <div class="review-reviews__filters" data-filters role="group" aria-label="{{ 'review.filter_label' | t | escape }}" hidden>
+            <button type="button" data-filter="" aria-pressed="true">{{ 'review.filter_all' | t }}</button>
+            {% for index in (1..5) reversed %}
+              <button type="button" data-filter="{{ index }}" aria-pressed="false">
+                <span class="review-reviews__filter-stars">{{ index }} <span aria-hidden="true">★</span></span>
+                <span class="review-reviews__bar" aria-hidden="true"><span data-bar></span></span>
+                <span data-filter-count>0</span>
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      <div class="review-reviews__results">
+        {% if block.settings.layout == 'carousel' %}
+          <div class="review-reviews__nav" data-slider-controls hidden>
+            <button type="button" data-previous class="review-reviews__secondary" aria-controls="{{ id }}-list"
+              aria-label="{{ 'review.previous' | t | escape }}"><span aria-hidden="true">‹</span></button>
+            <button type="button" data-next class="review-reviews__secondary" aria-controls="{{ id }}-list"
+              aria-label="{{ 'review.next' | t | escape }}"><span aria-hidden="true">›</span></button>
+          </div>
+        {% endif %}
+        <p data-filter-status role="status" class="review-reviews__visually-hidden"></p>
+        <p data-empty-filter hidden></p>
+        <ul id="{{ id }}-list" data-reviews class="review-reviews__list" hidden{% if block.settings.layout == 'carousel' %}
+          tabindex="0" aria-label="{{ 'review.carousel_label' | t | escape }}"{% endif %}></ul>
+        <button type="button" data-more class="review-reviews__secondary" hidden>{{ 'review.more' | t }}</button>
+        <p data-load-error role="status" hidden></p>
+      </div>
+    </div>
+
+    {% if block.settings.show_form %}
+      <details class="review-reviews__write" data-write hidden>
+        <summary>{{ 'review.write' | t }}</summary>
+        <form>
+          <fieldset class="review-reviews__rating">
+            <legend>{{ 'review.rating' | t | replace: '%rating%', '1–5' }}</legend>
+            {% for index in (1..5) %}
+              <label>
+                <input type="radio" name="rating" value="{{ index }}" required
+                  aria-label="{{ 'review.rating' | t | replace: '%rating%', index | escape }}">
+                <span aria-hidden="true">★</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+          <label for="{{ id }}-author">{{ 'review.name' | t }}</label>
+          <input id="{{ id }}-author" name="author" maxlength="60" autocomplete="given-name" required>
+          <label for="{{ id }}-email">{{ 'review.email' | t }}</label>
+          <input id="{{ id }}-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="{{ id }}-private">
+          <small id="{{ id }}-private">{{ 'review.private' | t }}{% if shop.privacy_policy != blank %} <a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a>{% endif %}</small>
+          <label for="{{ id }}-body">{{ 'review.comment' | t }}</label>
+          <textarea id="{{ id }}-body" name="body" rows="4" minlength="4" maxlength="1500" required></textarea>
+          {% if block.settings.show_photos %}
+            <label for="{{ id }}-photos">{{ 'review.photo_input' | t }}</label>
+            <input id="{{ id }}-photos" type="file" accept="image/jpeg,image/png,image/webp" data-photos multiple
+              aria-describedby="{{ id }}-photo-help">
+            <small id="{{ id }}-photo-help">{{ 'review.photo_help' | t }}</small>
+          {% endif %}
+          <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="review-reviews__submit">{{ 'review.send' | t }}</button>
+          <p data-result role="status" hidden></p>
+        </form>
+      </details>
+    {% endif %}
+  </review-reviews>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Review · Product reviews",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "stylesheet": "reviews.css",
+  "javascript": "reviews.js",
+  "settings": [
+
+    { "type": "select", "id": "layout", "label": "t:review.layout.label", "default": "classic",
+      "options": [
+        { "value": "classic", "label": "t:review.layout.classic" },
+        { "value": "split", "label": "t:review.layout.split" },
+        { "value": "carousel", "label": "t:review.layout.carousel" }
+      ]
+    },
+    { "type": "color", "id": "star_color", "label": "t:review.star_color" },
+    { "type": "text", "id": "heading", "label": "Custom heading" },
+    { "type": "checkbox", "id": "show_summary", "label": "Show review average", "default": true },
+    { "type": "checkbox", "id": "show_form", "label": "Show review form", "default": true },
+    { "type": "checkbox", "id": "show_photos", "label": "t:review.show_photos", "default": true },
+    { "type": "text", "id": "proxy_path", "label": "App proxy path", "default": "/apps/review" }
+  ]
+}
+{% endschema %}

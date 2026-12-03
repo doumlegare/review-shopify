@@ -1,0 +1,31 @@
+{
+  "review": {
+    "heading": "Avis clients",
+    "empty": "Aucun avis pour ce produit.",
+    "count_one": "%count% avis",
+    "count_many": "%count% avis",
+    "rating": "%rating% sur 5",
+    "rating_placeholder": "La note s’affichera après la publication du premier avis.",
+    "write": "Laisser un avis",
+    "name": "Nom affiché",
+    "email": "Courriel",
+    "private": "Votre courriel restera privé.",
+    "comment": "Votre avis",
+    "photo_input": "Photos de vos animaux (facultatif)",
+    "photo_help": "Ajoutez jusqu’à 3 photos JPG, PNG ou WebP (15 Mo maximum par fichier). Elles seront visibles si votre avis est publié. Choisissez des photos sans renseignements personnels.",
+    "photo_error": "Choisissez au plus 3 photos JPG, PNG ou WebP de 15 Mo maximum. Si le problème persiste, essayez une photo plus petite.",
+    "photo_label": "Photo %number% jointe à l’avis",
+    "send": "Envoyer mon avis",
+    "more": "Afficher plus d’avis",
+    "sent": "Merci. Votre avis a été soumis à la boutique.",
+    "duplicate": "Cet avis a déjà été reçu, ou la limite de soumissions est atteinte.",
+    "error": "Service indisponible. Réessayez dans un instant.",
+    "reply": "Réponse de la boutique",
+    "filter_empty": "Aucun avis publié ne correspond à cette note.",
+    "filter_all": "Tous les avis",
+    "filter_label": "Filtrer les avis par note",
+    "previous": "Avis précédent",
+    "next": "Avis suivant",
+    "carousel_label": "Carrousel des avis produits"
+  }
+}

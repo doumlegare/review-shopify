@@ -1,0 +1,19 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+body { margin: 0; font-family: system-ui, sans-serif; }
+.review-comment { overflow-wrap: anywhere; white-space: pre-wrap; }
+.rating-stars { color: #8b5700; white-space: nowrap; }
+
+.review-metrics, .review-charts, .review-filters { display: grid; gap: 1rem; }
+.review-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.review-charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.review-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.review-metric { font-size: 1.4rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.review-meter { display: grid; grid-template-columns: 2.5rem minmax(4rem, 1fr) 3rem; gap: .5rem; align-items: center; }
+.review-meter meter { width: 100%; }
+.review-trend { display: flex; gap: 2px; align-items: end; height: 7rem; }
+.review-trend > div { flex: 1 1 0; min-width: 0; background: currentColor; opacity: .65; border-radius: 2px 2px 0 0; }
+.review-trend-range { display: flex; justify-content: space-between; }
+.review-data-table { width: 100%; text-align: start; margin-block-start: .5rem; }
+.review-data-table :is(th, td) { text-align: start; }

@@ -1,0 +1,14 @@
+{
+  "review": {
+    "layout": {
+      "label": "Disposition des avis",
+      "classic": "Liste classique",
+      "split": "Notes et avis (33/66)",
+      "carousel": "Carrousel"
+    },
+    "star_color": "Couleur des étoiles",
+    "rating_block": "Review · Note du produit",
+    "show_photos": "Autoriser les photos dans le formulaire d’avis",
+    "use_shopify_rating": "Afficher la note Shopify en l’absence d’avis Review"
+  }
+}

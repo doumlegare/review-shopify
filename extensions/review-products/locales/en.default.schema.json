@@ -1,0 +1,14 @@
+{
+  "review": {
+    "layout": {
+      "label": "Review layout",
+      "classic": "Classic list",
+      "split": "Ratings and reviews (33/66)",
+      "carousel": "Carousel"
+    },
+    "star_color": "Star color",
+    "rating_block": "Review · Product rating",
+    "show_photos": "Allow photos in the review form",
+    "use_shopify_rating": "Show Shopify's rating when there are no Review reviews"
+  }
+}

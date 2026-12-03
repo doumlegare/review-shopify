@@ -1,0 +1,15 @@
+{
+  "shopify": {
+    "clientId": "replace-with-your-app-client-id",
+    "appHandle": "review-example",
+    "extensionUid": ""
+  },
+  "cloudflare": {
+    "accountId": "",
+    "workerName": "review-example",
+    "workerUrl": "https://review.example.com",
+    "databaseName": "review-example",
+    "databaseId": "00000000-0000-0000-0000-000000000000",
+    "emailFrom": "review@example.com"
+  }
+}

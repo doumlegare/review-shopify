@@ -1,0 +1,31 @@
+{
+  "review": {
+    "heading": "Customer reviews",
+    "empty": "No reviews for this product yet.",
+    "count_one": "%count% review",
+    "count_many": "%count% reviews",
+    "rating": "%rating% out of 5",
+    "rating_placeholder": "The rating appears after the first review is published.",
+    "write": "Write a review",
+    "name": "Display name",
+    "email": "Email address",
+    "private": "Your email address will stay private.",
+    "comment": "Your review",
+    "photo_input": "Photos of your pets (optional)",
+    "photo_help": "Add up to 3 JPG, PNG or WebP photos (15 MB per file). They will appear if your review is published. Choose photos without personal information.",
+    "photo_error": "Choose up to 3 JPG, PNG or WebP photos of 15 MB or less. If the issue persists, try a smaller photo.",
+    "photo_label": "Photo %number% attached to the review",
+    "send": "Submit review",
+    "more": "Show more reviews",
+    "sent": "Thank you. Your review has been sent to the store.",
+    "duplicate": "This review has already been received, or the submission limit was reached.",
+    "error": "Service unavailable. Please try again shortly.",
+    "reply": "Reply from the store",
+    "filter_empty": "No published reviews match this rating.",
+    "filter_all": "All reviews",
+    "filter_label": "Filter reviews by rating",
+    "previous": "Previous review",
+    "next": "Next review",
+    "carousel_label": "Product review carousel"
+  }
+}

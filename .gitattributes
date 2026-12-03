@@ -1,0 +1,4 @@
+/shopify.app.toml export-ignore
+/wrangler.jsonc export-ignore
+/extensions/review-products/shopify.extension.toml export-ignore
+/review.config.json export-ignore

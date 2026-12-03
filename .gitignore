@@ -1,0 +1,19 @@
+node_modules/
+.shopify/
+.shopify.lock
+.next/
+.open-next/
+.wrangler/
+.env*
+.dev.vars*
+*.local
+*.log
+*.tsbuildinfo
+next-env.d.ts
+cloudflare-env.d.ts
+
+# Deployment values are local in an exported source repository.
+/review.config.json
+/shopify.app.toml
+/wrangler.jsonc
+/extensions/review-products/shopify.extension.toml

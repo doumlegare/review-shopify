@@ -1,0 +1,59 @@
+{% if product != blank %}
+  {% liquid
+    assign count_field = product.metafields.reviews.rating_count
+    assign fallback_count = count_field.value | default: count_field | plus: 0
+    assign fallback_rating = product.metafields.reviews.rating.value
+    assign fallback_value = fallback_rating.rating | plus: 0
+    assign fallback_scale = fallback_rating.scale_max | plus: 0
+    assign show_fallback = false
+    if block.settings.use_shopify_rating and fallback_count > 0 and fallback_value > 0 and fallback_scale > 0
+      assign show_fallback = true
+      assign fallback_average = fallback_value | times: 5.0 | divided_by: fallback_scale | at_most: 5
+      assign fallback_display = fallback_average | round: 1 | append: ''
+      assign language = request.locale.iso_code | slice: 0, 2
+      if language == 'fr'
+        assign fallback_display = fallback_display | replace: '.', ','
+      endif
+      assign fallback_label = 'review.rating' | t | replace: '%rating%', fallback_display
+      if fallback_count == 1
+        assign fallback_total = 'review.count_one' | t | replace: '%count%', fallback_count
+      else
+        assign fallback_total = 'review.count_many' | t | replace: '%count%', fallback_count
+      endif
+    endif
+  %}
+  <review-rating
+    class="review-rating"
+    data-product="{{ product.id }}"
+    data-path="{{ block.settings.proxy_path | escape }}"
+    data-language="{{ request.locale.iso_code | escape }}"
+    data-rating="{{ 'review.rating' | t | escape }}"
+    data-count-one="{{ 'review.count_one' | t | escape }}"
+    data-count-many="{{ 'review.count_many' | t | escape }}"
+    {% if block.settings.star_color != blank %}style="--review-star-color: {{ block.settings.star_color | color_to_hex }};"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <span class="review-rating__badge" data-rating-badge{% if show_fallback %} style="--review-rating-fill: {{ fallback_average | times: 20 }}%;"{% else %} hidden{% endif %}>
+      <span class="review-rating__stars" aria-hidden="true">★★★★★</span>
+      <span data-rating-text>{% if show_fallback %}{{ fallback_label | escape }} · {{ fallback_total | escape }}{% endif %}</span>
+    </span>
+    {% if request.design_mode %}
+      <span data-rating-placeholder hidden>{{ 'review.rating_placeholder' | t }}</span>
+    {% endif %}
+  </review-rating>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:review.rating_block",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "stylesheet": "reviews.css",
+  "javascript": "reviews.js",
+  "settings": [
+    { "type": "checkbox", "id": "use_shopify_rating", "label": "t:review.use_shopify_rating", "default": false },
+    { "type": "color", "id": "star_color", "label": "t:review.star_color" },
+    { "type": "text", "id": "proxy_path", "label": "App proxy path", "default": "/apps/review" }
+  ]
+}
+{% endschema %}

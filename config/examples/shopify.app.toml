@@ -1,0 +1,37 @@
+client_id = "replace-with-your-app-client-id"
+name = "Review"
+handle = "replace-with-your-unique-app-handle"
+application_url = "https://review.example.com/admin"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = false
+
+[access_scopes]
+scopes = "write_app_proxy,write_products"
+
+[access.admin]
+direct_api_mode = "online"
+embedded_app_direct_api_access = true
+
+[auth]
+redirect_urls = ["https://review.example.com/admin"]
+
+[app_proxy]
+url = "https://review.example.com/api/storefront"
+prefix = "apps"
+subpath = "review"
+
+[network_access]
+allowed_sources = []
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://review.example.com/api/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://review.example.com/api/webhooks"
