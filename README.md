@@ -1,5 +1,7 @@
 # Review
 
+**Français** · [English](README.en.md)
+
 Review recueille les avis produits dans Shopify. L’espace marchand affiche les avis lus et non lus, les avis publiés qui attendent une réponse, les signalements, les produits du catalogue et les clients ayant laissé un avis. Il présente aussi le volume, la note moyenne et l’évolution des avis sur 7, 30 ou 90 jours.
 
 Les signalements et l’état de lecture sont partagés par l’équipe de la boutique. Une réponse publiée s’affiche sous l’avis dans le bloc de la fiche produit. Le répertoire Clients regroupe les auteurs d’avis par adresse courriel saisie lors de la soumission. Il ne nécessite aucun accès au carnet d’adresses Shopify.
@@ -11,7 +13,7 @@ Les signalements et l’état de lecture sont partagés par l’équipe de la bo
 3. Définir `SHOPIFY_API_SECRET` dans un fichier `.dev.vars` local si les tests en ont besoin.
 4. Appliquer les migrations avec `npx wrangler d1 migrations apply DB --local`.
 5. Lancer `npm run dev` pour Next.js ou `npm run preview` pour le runtime du Worker.
-6. Lancer `npm run types` et `shopify app build` pour vérifier le code et l’extension.
+6. Lancer `npm run types` pour vérifier le code, puis `shopify app build` pour vérifier l’extension une fois le projet lié à une application Shopify.
 
 ## Configurer une boutique
 
@@ -23,7 +25,7 @@ Les signalements et l’état de lecture sont partagés par l’équipe de la bo
 
 ## Déploiement et distribution
 
-Le déploiement Next.js utilise Cloudflare Workers, D1 et Email Service. Les données d’une boutique sont lues et écrites dans le périmètre authentifié par Shopify. Les produits sont chargés via l’accès direct à l’API Admin dans Shopify. Le proxy de boutique sert uniquement les avis publiés et leurs réponses.
+Le déploiement Next.js utilise Cloudflare Workers, D1 et Email Service. Les données d’une boutique sont lues et écrites dans le périmètre authentifié par Shopify. Les produits sont chargés via l’accès direct à l’API Admin dans Shopify. Le proxy de boutique sert les avis publiés, leurs réponses et leurs photos.
 
 Pour une distribution publique, créer une application Shopify distincte avec ses propres identifiants, son Worker et une base D1 vide. Sélectionner **Public distribution** dans le Dev Dashboard de cette application et suivre la procédure du Shopify App Store. Les modèles couvrent le proxy de boutique et les webhooks de confidentialité. Vérifier l’installation et les webhooks sur des boutiques de développement avant la soumission.
 
@@ -34,7 +36,7 @@ Pour une distribution publique, créer une application Shopify distincte avec se
 
 ## Configuration privée
 
-Le dépôt contient le fichier d’exemple et les modèles Shopify et Cloudflare. Git ignore `review.config.json`, les fichiers générés et les fichiers de secrets locaux. Le fichier de configuration contient uniquement les paramètres de déploiement. Les secrets restent dans Cloudflare ou dans `.dev.vars` pour le développement local. Les réglages de chaque boutique et ses avis sont enregistrés dans D1.
+Le dépôt contient le fichier d’exemple et les modèles Shopify et Cloudflare avec des valeurs fictives. Chaque déploiement utilise son propre fichier `review.config.json`. Git ignore ce fichier, les fichiers générés et les fichiers de secrets locaux. Les secrets restent dans Cloudflare ou dans `.dev.vars` pour le développement local. Les réglages, les avis et les photos sont enregistrés par boutique dans la base D1 du déploiement.
 
 ## Test du parcours marchand
 
